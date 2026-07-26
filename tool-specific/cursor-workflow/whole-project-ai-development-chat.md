@@ -8,21 +8,7 @@ Full export of the **single Cursor Agent chat** used to build the TTN Support as
 
 ---
 
-## Prompt 1
-
-**You said:**
-
-Not this.
-File name: Python AI Assessment Plan - Participants.md
-currently opened.
-
-**Cursor / AI (brief):**
-
-You're pointing at a different file — I'll find `Python AI Assessment Plan - Participants.md` and use that as the source of truth. [tools: Glob, Shell]
-
----
-
-## Prompt 2
+## 1. Your prompt
 
 **You said:**
 
@@ -34,7 +20,7 @@ Reading the assessment plan file now. Checking whether an assessment project alr
 
 ---
 
-## Prompt 3
+## 2. Your prompt
 
 **You said:**
 
@@ -49,7 +35,7 @@ Recommending SQLAlchemy 2.0 + Alembic for FastAPI (mature, clear migrations, str
 
 ---
 
-## Prompt 4
+## 3. Your prompt
 
 **You said:**
 
@@ -74,7 +60,7 @@ Confirming understanding and updating the plan to a phased, multi-commit approac
 
 ---
 
-## Prompt 5
+## 4. Your prompt
 
 **You said:**
 
@@ -90,7 +76,7 @@ Starting Phase 0: checking your system for prerequisites, then locking stable ve
 
 ---
 
-## Prompt 6
+## 5. Your prompt
 
 **You said:**
 
@@ -102,7 +88,7 @@ Starting Phase 0: scaffolding the repo with uv and the planning artifacts. Writi
 
 ---
 
-## Prompt 7
+## 6. Your prompt
 
 **You said:**
 
@@ -120,7 +106,7 @@ Creating a `dev` branch and committing with a natural, human-style message. Got 
 
 ---
 
-## Prompt 8
+## 7. Your prompt
 
 **You said:**
 
@@ -133,7 +119,7 @@ Checking local git identity and GitHub auth — then we can create the remote re
 
 ---
 
-## Prompt 9
+## 8. Your prompt
 
 **You said:**
 
@@ -158,7 +144,7 @@ Reviewing the GitHub repo and mapping those instructions to our existing local p
 
 ---
 
-## Prompt 10
+## 9. Your prompt
 
 **You said:**
 
@@ -177,7 +163,7 @@ I'll set local git identity, rewrite the two commits, and add `origin`. You shou
 
 ---
 
-## Prompt 11
+## 10. Your prompt
 
 **You said:**
 
@@ -192,7 +178,7 @@ For pushing to **your own** public repo (`c1-ai-assessment`), either works. **Fi
 
 ---
 
-## Prompt 12
+## 11. Your prompt
 
 **You said:**
 
@@ -209,7 +195,7 @@ Starting Phase 1 (database) on `dev`, and capturing prompts, responses, and a hu
 
 ---
 
-## Prompt 13
+## 12. Your prompt
 
 **You said:**
 
@@ -223,7 +209,7 @@ Reviewing the Phase 1 backend files for readability and unnecessary code. I'm go
 
 ---
 
-## Prompt 14
+## 13. Your prompt
 
 **You said:**
 
@@ -238,7 +224,7 @@ Starting Phase 2: a simple React UI with mock data so we can run it locally afte
 
 ---
 
-## Prompt 15
+## 14. Your prompt
 
 **You said:**
 
@@ -252,7 +238,7 @@ Checked the plan — we’re already aligned. From [`ticket_system_assessment_a6
 
 ---
 
-## Prompt 16
+## 15. Your prompt
 
 **You said:**
 
@@ -267,7 +253,7 @@ Suggesting a few product names, then polishing the UI with one of them so it fee
 
 ---
 
-## Prompt 17
+## 16. Your prompt
 
 **You said:**
 
@@ -282,7 +268,7 @@ Simpler options — with or without company: **With company (TTN / To The New)**
 
 ---
 
-## Prompt 18
+## 17. Your prompt
 
 **You said:**
 
@@ -294,7 +280,7 @@ Updated to **TTN Support**. - Header wordmark + “TTN” tile logo - Browser ta
 
 ---
 
-## Prompt 19
+## 18. Your prompt
 
 **You said:**
 
@@ -322,7 +308,7 @@ A few quick clarifications before I change the UI: 1. **Brand color** — Replac
 
 ---
 
-## Prompt 20
+## 19. Your prompt
 
 **You said:**
 
@@ -336,7 +322,7 @@ Applying the confirmed layout, a lighter teal brand, meaningful status/priority 
 
 ---
 
-## Prompt 21
+## 20. Your prompt
 
 **You said:**
 
@@ -355,7 +341,7 @@ Updating the list search, status-flow modal, title weight, and detail status dro
 
 ---
 
-## Prompt 22
+## 21. Your prompt
 
 **You said:**
 
@@ -371,7 +357,7 @@ Removing the "(current)" label, confirming datetime fields already exist in the 
 
 ---
 
-## Prompt 23
+## 22. Your prompt
 
 **You said:**
 
@@ -383,9 +369,9 @@ Starting Phase 3: FastAPI APIs with validation and the status state machine — 
 
 ---
 
-## Prompt 24
+## 23. System notification
 
-**You said:**
+**System notification (background task finished):**
 
 Briefly inform the user about the task result and perform any follow-up actions (if needed). If there's no follow-ups needed, don't explicitly say that.
 
@@ -395,7 +381,7 @@ Phase 3 finished successfully. The API was smoke-tested (including invalid statu
 
 ---
 
-## Prompt 25
+## 24. Your prompt
 
 **You said:**
 
@@ -406,11 +392,11 @@ I thinks it's necessary on both frontend & backbend. what you thought on this.
 
 **Cursor / AI (brief):**
 
-FastAPI already exposes interactive Swagger at `/docs`. I'll add light onboarding READMEs for backend and frontend, and flesh out `api-contract.md` with sample request/response bodies—practical without Stretch-level OpenAPI packaging. [REDACTED] [REDACTED] [REDACTED] [REDACTED] Good call — onboarding docs help, but you don’t need the same thing twice on both sides. ### What I recommend | Layer | Best onboard tool |… [tools: Read, Write, StrReplace, Shell]
+FastAPI already exposes interactive Swagger at `/docs`. I'll add light onboarding READMEs for backend and frontend, and flesh out `api-contract.md` with sample request/response bodies—practical without Stretch-level OpenAPI packaging. Good call — onboarding docs help, but you don’t need the same thing twice on both sides. ### What I recommend | Layer | Best onboard tool |… [tools: Read, Write, StrReplace, Shell]
 
 ---
 
-## Prompt 26
+## 25. Your prompt
 
 **You said:**
 
@@ -422,19 +408,19 @@ Starting Phase 4: wiring the React UI to the FastAPI API, replacing mock data. P
 
 ---
 
-## Prompt 27
+## 26. System notification
 
-**You said:**
+**System notification (background task finished):**
 
 Briefly inform the user about the task result and perform any follow-up actions (if needed). If there's no follow-ups needed, don't explicitly say that.
 
 **Cursor / AI (brief):**
 
-[REDACTED] The background API start failed because **port 8000 was already in use** — not a code issue. Phase 4 is still complete and committed (`connected frontend to ticket API`). To run locally: ```bash # Terminal 1 uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000 # Terminal 2 cd src/frontend && npm run dev ``` If 8000 is busy, stop the other process or use another port and update the Vite pr… [tools: Read]
+The background API start failed because **port 8000 was already in use** — not a code issue. Phase 4 is still complete and committed (`connected frontend to ticket API`). To run locally: ```bash # Terminal 1 uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000 # Terminal 2 cd src/frontend && npm run dev ``` If 8000 is busy, stop the other process or use another port and update the Vite pr… [tools: Read]
 
 ---
 
-## Prompt 28
+## 27. Your prompt
 
 **You said:**
 
@@ -446,7 +432,7 @@ Sorting ticket list by `updated_at` descending on the API so the UI and CSV stay
 
 ---
 
-## Prompt 29
+## 28. Your prompt
 
 **You said:**
 
@@ -458,7 +444,7 @@ Done. The list column is now **#** with a serial number (1, 2, 3…) based on th
 
 ---
 
-## Prompt 30
+## 29. Your prompt
 
 **You said:**
 
@@ -470,7 +456,7 @@ Committed on `dev`: `sort tickets by last update and show serial numbers` Branch
 
 ---
 
-## Prompt 31
+## 30. Your prompt
 
 **You said:**
 
@@ -482,31 +468,7 @@ Yes. **Phase 5** is the only one left: state-machine integration tests, then clo
 
 ---
 
-## Prompt 32
-
-**You said:**
-
-we'll continue after a short break.
-
-**Cursor / AI (brief):**
-
-Sounds good. When you’re back, we’ll pick up with **Phase 5** (state-machine tests + closing artifacts).
-
----
-
-## Prompt 33
-
-**You said:**
-
-heloo i'm back
-
-**Cursor / AI (brief):**
-
-Welcome back. Ready for **Phase 5** when you are: state-machine integration tests, then closing artifacts (`test-results`, debugging/review notes, reflection, PR description, prompt history). Say the word and we’ll start.
-
----
-
-## Prompt 34
+## 31. Your prompt
 
 **You said:**
 
@@ -518,7 +480,7 @@ Starting Phase 5: state-machine integration tests first, then closing artifacts.
 
 ---
 
-## Prompt 35
+## 32. Your prompt
 
 **You said:**
 
@@ -534,32 +496,7 @@ what form ?
 
 ---
 
-## Prompt 36
-
-**You said:**
-
-Any help for exports of real Cursor chats section.
-I completed all phases within single chat window.
-
-**Cursor / AI (brief):**
-
-One long chat is fine — reviewers want evidence of how you used AI across phases, not separate chat windows. Checking whether we can pull this conversation's transcript and split it into phase-based exports. One chat window is fine — the brief wants evidence of workflow by activity, not N separate chats. Creating phase-based session notes from this conversation and updating the folder README with how to export the f… [tools: Shell, WebSearch, Write]
-
----
-
-## Prompt 37
-
-**You said:**
-
-yes please
-
-**Cursor / AI (brief):**
-
-Committed on `dev`: `added cursor workflow session notes by phase` Also included your `candidate-info.md` updates (name + role). `dev` is 2 commits ahead of origin — push when ready. Optionally still add `00-full-transcript.md` after **Export Transcript** from Cursor. [tools: Shell]
-
----
-
-## Prompt 38
+## 33. Your prompt
 
 **You said:**
 
@@ -577,7 +514,7 @@ Cross-checking required artifacts against the repo, then updating the README wit
 
 ---
 
-## Prompt 39
+## 34. Your prompt
 
 **You said:**
 
@@ -589,20 +526,6 @@ Yes. It’s at the project root: [`/Users/dinesh/Projects/ai-practical-assessmen
 
 ---
 
-## Prompt 40
-
-**You said:**
-
-okay 
-one last help export all chat of this window & make a .md file of it.
-Named it whole project ai-development-chat.md.
-there should be all prompts that I passed & brief of what AI/cursor/you generated.
-My prompts are more important.
-
-**Cursor / AI (brief):**
-
-(tool/file work only)
-
 ---
 
-_Total prompts: 40_
+_Total entries: 34 (your prompts + a few system task notifications)_
