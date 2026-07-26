@@ -1,10 +1,13 @@
 # Candidate Information
 
-Name:  
-Role:  
+Name:  Dinesh Shakya
+
+Role:  Associate Technical Lead
+
 Primary Technology Stack: FastAPI, React, SQLAlchemy, SQLite  
 
 Primary AI Tool Used: Cursor  
+
 Project Option Selected: Support Ticket Management System (Backend-heavy / Core)  
 
 Assessment Start Date: 2026-07-26  
