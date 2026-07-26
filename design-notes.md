@@ -10,10 +10,10 @@ Simple three-layer layout. No auth layer in Core.
 
 ## Frontend Design
 
-- List page: tickets + filter controls + create entry + CSV export
-- Detail page: fields, status actions (only valid next steps), comments
-- User select (seeded users) for “acting as” / createdBy
-- Placeholder UI in Phase 0–2; real API in Phase 4
+- List, create, and detail screens (real API in Phase 4)
+- User select (seeded users) for “Acting as” / createdBy
+- Status dropdown shows current + allowed next statuses only
+- Branding: TTN Support (light theme)
 
 ## Backend Design
 
