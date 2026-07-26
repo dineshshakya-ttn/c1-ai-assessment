@@ -18,16 +18,6 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     role: Mapped[str] = mapped_column(String(50), nullable=False)
 
-    tickets_created: Mapped[list[Ticket]] = relationship(
-        back_populates="creator",
-        foreign_keys="Ticket.created_by",
-    )
-    tickets_assigned: Mapped[list[Ticket]] = relationship(
-        back_populates="assignee",
-        foreign_keys="Ticket.assigned_to",
-    )
-    comments: Mapped[list[Comment]] = relationship(back_populates="author")
-
 
 class Ticket(Base):
     __tablename__ = "tickets"
@@ -51,18 +41,9 @@ class Ticket(Base):
         nullable=False,
     )
 
-    assignee: Mapped[User] = relationship(
-        back_populates="tickets_assigned",
-        foreign_keys=[assigned_to],
-    )
-    creator: Mapped[User] = relationship(
-        back_populates="tickets_created",
-        foreign_keys=[created_by],
-    )
-    comments: Mapped[list[Comment]] = relationship(
-        back_populates="ticket",
-        cascade="all, delete-orphan",
-    )
+    assignee: Mapped[User] = relationship(foreign_keys=[assigned_to])
+    creator: Mapped[User] = relationship(foreign_keys=[created_by])
+    comments: Mapped[list[Comment]] = relationship()
 
 
 class Comment(Base):
@@ -78,5 +59,4 @@ class Comment(Base):
         nullable=False,
     )
 
-    ticket: Mapped[Ticket] = relationship(back_populates="comments")
-    author: Mapped[User] = relationship(back_populates="comments")
+    author: Mapped[User] = relationship()
