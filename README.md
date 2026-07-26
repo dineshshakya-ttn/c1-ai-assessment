@@ -56,14 +56,23 @@ Open http://localhost:5173 — UI talks to the API through the Vite `/api` proxy
 
 API docs: http://127.0.0.1:8000/docs
 
+### Tests
+
+```bash
+cd ai-practical-assessment
+uv run pytest tests/ -v
+```
+
+See [test-results.md](test-results.md).
+
 ## Build phases
 
 1. **Phase 0** — Scaffold + planning docs
 2. **Phase 1** — Database design, models, migration, seed
 3. **Phase 2** — Frontend UI with mock data
 4. **Phase 3** — Backend APIs + status state machine
-5. **Phase 4** — Frontend ↔ backend integration (current)
-6. **Phase 5** — Integration tests + closing artifacts
+5. **Phase 4** — Frontend ↔ backend integration
+6. **Phase 5** — Integration tests + closing artifacts (current)
 
 ## Documentation for engineers
 
