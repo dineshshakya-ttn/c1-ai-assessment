@@ -23,6 +23,7 @@ Note: Cursor’s export may omit some tool/terminal details; the phase files (`0
 
 | File | Activity |
 |------|----------|
+| `whole-project-ai-development-chat.md` | **Full chat export** — all your prompts + brief AI summaries |
 | `00-note-single-chat.md` | Explains the one-chat approach |
 | `01-planning-phase0.md` | Planning / scaffold |
 | `02-database-phase1.md` | Database |
