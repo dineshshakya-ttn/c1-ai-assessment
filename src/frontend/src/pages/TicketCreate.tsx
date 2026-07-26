@@ -1,47 +1,47 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { PRIORITIES } from "../constants";
-import type { Priority, Ticket, User } from "../types";
+import type { Priority, User } from "../types";
 
 type Props = {
   users: User[];
-  actingUserId: number;
-  nextId: number;
   onCancel: () => void;
-  onSave: (ticket: Ticket) => void;
+  onSave: (input: {
+    title: string;
+    description: string;
+    priority: Priority;
+    assignedTo: number;
+  }) => Promise<void>;
 };
 
-export default function TicketCreate({
-  users,
-  actingUserId,
-  nextId,
-  onCancel,
-  onSave,
-}: Props) {
+export default function TicketCreate({ users, onCancel, onSave }: Props) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState<Priority>("Medium");
   const [assignedTo, setAssignedTo] = useState(users[0]?.id ?? 1);
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!title.trim() || !description.trim()) {
       setError("Title and description are required.");
       return;
     }
-    const now = new Date().toISOString();
-    onSave({
-      id: nextId,
-      title: title.trim(),
-      description: description.trim(),
-      priority,
-      status: "Open",
-      assignedTo,
-      createdBy: actingUserId,
-      createdAt: now,
-      updatedAt: now,
-    });
+    try {
+      setSaving(true);
+      setError("");
+      await onSave({
+        title: title.trim(),
+        description: description.trim(),
+        priority,
+        assignedTo,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Create failed");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -90,7 +90,9 @@ export default function TicketCreate({
         {error && <p className="error">{error}</p>}
 
         <div className="row gap">
-          <button type="submit">Create</button>
+          <button type="submit" disabled={saving}>
+            {saving ? "Creating…" : "Create"}
+          </button>
           <button type="button" className="secondary" onClick={onCancel}>
             Cancel
           </button>

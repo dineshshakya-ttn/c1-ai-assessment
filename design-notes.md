@@ -17,10 +17,11 @@ Simple three-layer layout. No auth layer in Core.
 
 ## Backend Design
 
-- FastAPI routers for tickets and comments
-- Shared status-transition function (single place for rules)
-- Pydantic schemas for request/response validation
-- Sync SQLAlchemy sessions (keep it simple for SQLite)
+- FastAPI app in `src/backend/main.py`
+- Pydantic schemas in `schemas.py`
+- Status transitions enforced in `POST /tickets/{id}/status` via `can_transition`
+- Sync SQLAlchemy sessions (SQLite)
+- CORS enabled for local Vite (`localhost:5173`) for Phase 4
 
 ## Database Design
 

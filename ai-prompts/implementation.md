@@ -51,3 +51,68 @@ Build Phase 2 frontend: list / create / detail screens, filters, status transiti
 
 - React Router / React Query / form libraries
 - Component test setup in this phase
+
+## Session: Phase 2 polish — branding and detail UX (2026-07-26)
+
+### Prompt (summary)
+
+Polish UI to feel like a real product (TTN Support), light theme, meaningful status/priority colors, status-flow info via icon+modal, detail layout with dates on the right and Status under Assignee, wider search. No login.
+
+### AI response (summary)
+
+Applied TTN Support branding, light teal theme, badges by meaning, list Last updated column, StatusFlowModal, detail sidebar meta + Status dropdown (current selected, only allowed transitions). Confirmed DB already has created_at/updated_at — no migration needed.
+
+### Accepted
+
+- Info icon → modal for status flow (list only)
+- Status under Assignee; apply on change
+- Normal-weight ticket title links
+
+### Rejected
+
+- Showing "(current)" in status option labels
+- Inline status-flow banner on the list
+
+## Session: Phase 3 — FastAPI Core API (2026-07-26)
+
+### Prompt (summary)
+
+Implement Phase 3 backend: tickets CRUD fields, status transitions, comments, list filters, CSV export, users list. Keep readable and minimal. No auth.
+
+### AI response (summary)
+
+Added `main.py`, `schemas.py`, `deps.py`. Enforced state machine on status endpoint (400 on illegal). Smoke-tested health, users, list/filter, create, bad/good transition, detail+comments, CSV.
+
+### Accepted
+
+- Flat `main.py` (no router package split yet)
+- Manual `updated_at` on writes
+- CORS for local frontend
+
+### Rejected
+
+- Auth / JWT
+- Async SQLAlchemy
+- Separate service layer
+
+## Session: Phase 4 — wire UI to API (2026-07-26)
+
+### Prompt (summary)
+
+Connect React UI to FastAPI: replace mock data, keep screens, handle errors, CSV via API export.
+
+### AI response (summary)
+
+- Added `api.ts` with fetch + field mapping
+- Vite proxy rewrites `/api` → backend root
+- `App.tsx` loads users/tickets from API; create/update/status/comment/export call backend
+- Removed `mockData.ts` and client-only `csv.ts`
+
+### Accepted
+
+- Simple fetch wrapper (no React Query)
+- Proxy instead of hardcoding host in browser calls
+
+### Rejected
+
+- Keeping mock fallback mode

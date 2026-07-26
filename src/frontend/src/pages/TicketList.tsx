@@ -1,5 +1,8 @@
+import { useState } from "react";
+import { userName } from "../api";
 import type { Priority, Status, Ticket, User } from "../types";
-import { userName } from "../mockData";
+import { formatDateTime } from "../format";
+import StatusFlowModal from "../StatusFlowModal";
 
 type Props = {
   tickets: Ticket[];
@@ -28,6 +31,8 @@ export default function TicketList({
   onCreate,
   onExport,
 }: Props) {
+  const [flowOpen, setFlowOpen] = useState(false);
+
   const filtered = tickets.filter((t) => {
     if (statusFilter && t.status !== statusFilter) return false;
     if (priorityFilter && t.priority !== priorityFilter) return false;
@@ -42,6 +47,15 @@ export default function TicketList({
       <div className="row between">
         <h2>Tickets</h2>
         <div className="row gap">
+          <button
+            type="button"
+            className="info-icon-btn"
+            onClick={() => setFlowOpen(true)}
+            title="Status flow"
+            aria-label="View status flow"
+          >
+            i
+          </button>
           <button type="button" onClick={onCreate}>
             New ticket
           </button>
@@ -52,12 +66,12 @@ export default function TicketList({
       </div>
 
       <div className="filters row gap wrap">
-        <label>
+        <label className="filter-search">
           Search
           <input
             value={search}
             onChange={(e) => onSearch(e.target.value)}
-            placeholder="Title..."
+            placeholder="Title"
           />
         </label>
         <label>
@@ -104,17 +118,18 @@ export default function TicketList({
         <table>
           <thead>
             <tr>
-              <th>ID</th>
+              <th>#</th>
               <th>Title</th>
               <th>Priority</th>
               <th>Status</th>
               <th>Assignee</th>
+              <th>Last updated</th>
             </tr>
           </thead>
           <tbody>
-            {filtered.map((t) => (
+            {filtered.map((t, index) => (
               <tr key={t.id}>
-                <td>{t.id}</td>
+                <td>{index + 1}</td>
                 <td>
                   <button
                     type="button"
@@ -124,14 +139,33 @@ export default function TicketList({
                     {t.title}
                   </button>
                 </td>
-                <td>{t.priority}</td>
-                <td>{t.status}</td>
+                <td>
+                  <span
+                    className={`badge badge-priority-${t.priority.toLowerCase()}`}
+                  >
+                    {t.priority}
+                  </span>
+                </td>
+                <td>
+                  <span
+                    className={`badge badge-status-${t.status
+                      .toLowerCase()
+                      .replace(/ /g, "-")}`}
+                  >
+                    {t.status}
+                  </span>
+                </td>
                 <td>{userName(users, t.assignedTo)}</td>
+                <td className="nowrap muted-cell">
+                  {formatDateTime(t.updatedAt)}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       )}
+
+      <StatusFlowModal open={flowOpen} onClose={() => setFlowOpen(false)} />
     </section>
   );
 }
