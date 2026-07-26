@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/constants.ts","./src/csv.ts","./src/main.tsx","./src/mockdata.ts","./src/types.ts","./src/vite-env.d.ts","./src/pages/ticketcreate.tsx","./src/pages/ticketdetail.tsx","./src/pages/ticketlist.tsx"],"version":"5.7.3"}
