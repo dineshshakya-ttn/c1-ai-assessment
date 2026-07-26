@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import BrandLogo from "./BrandLogo";
 import { downloadCsv, ticketsToCsv } from "./csv";
 import { MOCK_COMMENTS, MOCK_TICKETS, MOCK_USERS } from "./mockData";
 import type { Comment, Status, Ticket } from "./types";
@@ -50,10 +51,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <div>
-          <h1>Support Tickets</h1>
-          <p className="muted">Phase 2 UI — mock data (API comes in Phase 4)</p>
-        </div>
+        <BrandLogo />
         <label className="acting-user">
           Acting as
           <select

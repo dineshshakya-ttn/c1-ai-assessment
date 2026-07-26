@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { PRIORITIES, nextStatuses } from "../constants";
+import { formatDateTime } from "../format";
 import { userName } from "../mockData";
 import type { Comment, Priority, Status, Ticket, User } from "../types";
 
@@ -36,6 +37,14 @@ export default function TicketDetail({
   const [info, setInfo] = useState("");
 
   const allowed = nextStatuses(ticket.status);
+  const statusOptions: Status[] = [ticket.status, ...allowed];
+
+  useEffect(() => {
+    setTitle(ticket.title);
+    setDescription(ticket.description);
+    setPriority(ticket.priority);
+    setAssignedTo(ticket.assignedTo);
+  }, [ticket]);
 
   function handleSave(e: FormEvent) {
     e.preventDefault();
@@ -53,6 +62,13 @@ export default function TicketDetail({
       assignedTo,
       updatedAt: new Date().toISOString(),
     });
+  }
+
+  function handleStatusChange(next: string) {
+    if (next === ticket.status) return;
+    setError("");
+    onStatusChange(ticket.id, next as Status);
+    setInfo(`Status updated to ${next} (mock).`);
   }
 
   function handleComment(e: FormEvent) {
@@ -82,70 +98,85 @@ export default function TicketDetail({
       <h2>
         Ticket #{ticket.id}: {ticket.title}
       </h2>
-      <p className="muted">
-        Status: <strong>{ticket.status}</strong> · Created by{" "}
-        {userName(users, ticket.createdBy)}
-      </p>
 
-      <form className="stack" onSubmit={handleSave}>
-        <label>
-          Title
-          <input value={title} onChange={(e) => setTitle(e.target.value)} />
-        </label>
-        <label>
-          Description
-          <textarea
-            rows={4}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-        </label>
-        <label>
-          Priority
-          <select
-            value={priority}
-            onChange={(e) => setPriority(e.target.value as Priority)}
-          >
-            {PRIORITIES.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Assignee
-          <select
-            value={assignedTo}
-            onChange={(e) => setAssignedTo(Number(e.target.value))}
-          >
-            {users.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button type="submit">Save fields</button>
-      </form>
+      <div className="detail-layout">
+        <form className="stack detail-main" onSubmit={handleSave}>
+          <label>
+            Title
+            <input value={title} onChange={(e) => setTitle(e.target.value)} />
+          </label>
+          <label>
+            Description
+            <textarea
+              rows={4}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </label>
+          <label>
+            Priority
+            <select
+              value={priority}
+              onChange={(e) => setPriority(e.target.value as Priority)}
+            >
+              {PRIORITIES.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Assignee
+            <select
+              value={assignedTo}
+              onChange={(e) => setAssignedTo(Number(e.target.value))}
+            >
+              {users.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Status
+            <select
+              value={ticket.status}
+              onChange={(e) => handleStatusChange(e.target.value)}
+            >
+              {statusOptions.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+          </label>
+          {allowed.length === 0 && (
+            <p className="muted">This status is final — no further changes.</p>
+          )}
+          <button type="submit">Save fields</button>
+        </form>
 
-      <div className="block">
-        <h3>Change status</h3>
-        {allowed.length === 0 ? (
-          <p className="muted">No further transitions from {ticket.status}.</p>
-        ) : (
-          <div className="row gap wrap">
-            {allowed.map((status) => (
-              <button
-                key={status}
-                type="button"
-                onClick={() => onStatusChange(ticket.id, status)}
-              >
-                → {status}
-              </button>
-            ))}
+        <aside className="detail-side">
+          <div className="meta-card">
+            <h3>Details</h3>
+            <dl className="meta-list">
+              <div>
+                <dt>Created by</dt>
+                <dd>{userName(users, ticket.createdBy)}</dd>
+              </div>
+              <div>
+                <dt>Created</dt>
+                <dd>{formatDateTime(ticket.createdAt)}</dd>
+              </div>
+              <div>
+                <dt>Last updated</dt>
+                <dd>{formatDateTime(ticket.updatedAt)}</dd>
+              </div>
+            </dl>
           </div>
-        )}
+        </aside>
       </div>
 
       <div className="block">
@@ -157,7 +188,7 @@ export default function TicketDetail({
             {comments.map((c) => (
               <li key={c.id}>
                 <strong>{userName(users, c.createdBy)}</strong>
-                <span className="muted"> · {c.createdAt}</span>
+                <span className="muted"> · {formatDateTime(c.createdAt)}</span>
                 <p>{c.message}</p>
               </li>
             ))}

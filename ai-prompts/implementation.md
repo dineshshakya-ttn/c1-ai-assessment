@@ -51,3 +51,24 @@ Build Phase 2 frontend: list / create / detail screens, filters, status transiti
 
 - React Router / React Query / form libraries
 - Component test setup in this phase
+
+## Session: Phase 2 polish — branding and detail UX (2026-07-26)
+
+### Prompt (summary)
+
+Polish UI to feel like a real product (TTN Support), light theme, meaningful status/priority colors, status-flow info via icon+modal, detail layout with dates on the right and Status under Assignee, wider search. No login.
+
+### AI response (summary)
+
+Applied TTN Support branding, light teal theme, badges by meaning, list Last updated column, StatusFlowModal, detail sidebar meta + Status dropdown (current selected, only allowed transitions). Confirmed DB already has created_at/updated_at — no migration needed.
+
+### Accepted
+
+- Info icon → modal for status flow (list only)
+- Status under Assignee; apply on change
+- Normal-weight ticket title links
+
+### Rejected
+
+- Showing "(current)" in status option labels
+- Inline status-flow banner on the list

@@ -25,6 +25,8 @@ No login. A dropdown of seeded users sets `created_by` / export identity.
 
 Phase 2: screens work with **in-memory mock data** (same sample users/tickets as seed).
 No router library — simple `list | create | detail` view state in `App.tsx`.
+Branding: **TTN Support**. Status flow shown via info icon → modal on the list page.
+Detail: fields on the left; created by / created / updated on the right; Status dropdown under Assignee.
 
 Phase 4: replace mock state with API calls; keep the same screens.
 
