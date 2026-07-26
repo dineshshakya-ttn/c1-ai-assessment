@@ -1,3 +1,9 @@
 # Seed data
 
-Seed script and sample fixtures will be added in Phase 1.
+Run from project root after migrations:
+
+```bash
+uv run python database/seed-data/seed.py
+```
+
+See `seed.py` for the sample users, tickets, and comments.

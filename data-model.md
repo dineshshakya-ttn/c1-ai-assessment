@@ -22,8 +22,8 @@
 | status | string | see state machine |
 | assigned_to | FK → User | required |
 | created_by | FK → User | required |
-| created_at | datetime | |
-| updated_at | datetime | |
+| created_at | datetime | server default |
+| updated_at | datetime | server default / on update |
 
 ### Comment
 
@@ -33,9 +33,11 @@
 | ticket_id | FK → Ticket | |
 | message | string | required |
 | created_by | FK → User | |
-| created_at | datetime | |
+| created_at | datetime | server default |
 
 ## Status state machine
+
+Implemented in `src/backend/constants.py` (`ALLOWED_TRANSITIONS` / `can_transition`).
 
 Allowed transitions:
 
@@ -45,8 +47,16 @@ Allowed transitions:
 - In Progress → Cancelled
 - Resolved → Closed
 
-All other transitions are invalid.
+Closed and Cancelled are terminal (no further transitions).
 
-## Notes
+## Implementation (Phase 1)
 
-Schema and seed implemented in Phase 1. This file is the design source of truth until then.
+| Piece | Location |
+|-------|----------|
+| Models | `src/backend/models.py` |
+| Engine / session | `src/backend/db.py` |
+| Status helpers | `src/backend/constants.py` |
+| Migration | `database/migrations/versions/72d9d02d1b91_create_users_tickets_comments.py` |
+| Seed | `database/seed-data/seed.py` |
+
+Seed creates 3 users, 4 tickets (Open / In Progress / Resolved / Cancelled), and 3 comments.

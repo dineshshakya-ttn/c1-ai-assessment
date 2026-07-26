@@ -1,0 +1,7 @@
+Generic single-database configuration for Alembic.
+
+Commands (from project root):
+
+- `uv run alembic revision --autogenerate -m "message"`
+- `uv run alembic upgrade head`
+- `uv run alembic current`
