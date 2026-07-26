@@ -4,16 +4,18 @@
 
 Build Core only in six phases with 1–2 git commits each. Start simple; refine when needed.
 
+**Status:** All six phases completed on branch `dev`.
+
 ## Task Breakdown
 
-| Phase | Work | Commits |
-|-------|------|---------|
-| 0 | Repo scaffold, pinned deps (uv), planning docs, frontend stub | 1–2 |
-| 1 | Data model, SQLAlchemy models, Alembic migration, seed | 1–2 |
-| 2 | React UI screens (mock/placeholder data OK) | 1–2 |
-| 3 | FastAPI routes, validation, state machine, CSV, filter | 1–2 |
-| 4 | Wire UI to API, errors, README run steps | 1–2 |
-| 5 | State-machine tests + closing artifacts | 1–2 |
+| Phase | Work | Status |
+|-------|------|--------|
+| 0 | Repo scaffold, pinned deps (uv), planning docs, frontend stub | Done |
+| 1 | Data model, SQLAlchemy models, Alembic migration, seed | Done |
+| 2 | React UI screens (then branding polish) | Done |
+| 3 | FastAPI routes, validation, state machine, CSV, filter | Done |
+| 4 | Wire UI to API, errors, README run steps | Done |
+| 5 | State-machine tests + closing artifacts | Done |
 
 ## Milestones
 

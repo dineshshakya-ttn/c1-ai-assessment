@@ -30,3 +30,15 @@ Using pytest + FastAPI TestClient / httpx against a test SQLite DB:
 - Full UI E2E (time / scope)
 - Load / performance
 - Auth (out of Core)
+
+## Where to add more tests later
+
+Add new files under `tests/` (same style as `test_status_transitions.py`).
+
+Good next cases:
+
+- Filter query params on `GET /tickets` (`status`, `priority`, `q`)
+- `PATCH /tickets/{id}` field updates
+- `POST /tickets/{id}/comments`
+- CSV export content for a given `created_by`
+- Create ticket with unknown user id → 404
