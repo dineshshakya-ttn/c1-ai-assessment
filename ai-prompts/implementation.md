@@ -94,3 +94,25 @@ Added `main.py`, `schemas.py`, `deps.py`. Enforced state machine on status endpo
 - Auth / JWT
 - Async SQLAlchemy
 - Separate service layer
+
+## Session: Phase 4 — wire UI to API (2026-07-26)
+
+### Prompt (summary)
+
+Connect React UI to FastAPI: replace mock data, keep screens, handle errors, CSV via API export.
+
+### AI response (summary)
+
+- Added `api.ts` with fetch + field mapping
+- Vite proxy rewrites `/api` → backend root
+- `App.tsx` loads users/tickets from API; create/update/status/comment/export call backend
+- Removed `mockData.ts` and client-only `csv.ts`
+
+### Accepted
+
+- Simple fetch wrapper (no React Query)
+- Proxy instead of hardcoding host in browser calls
+
+### Rejected
+
+- Keeping mock fallback mode

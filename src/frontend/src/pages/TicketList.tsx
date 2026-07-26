@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { userName } from "../api";
 import type { Priority, Status, Ticket, User } from "../types";
 import { formatDateTime } from "../format";
-import { userName } from "../mockData";
 import StatusFlowModal from "../StatusFlowModal";
 
 type Props = {

@@ -42,22 +42,27 @@ Frontend wiring to this API is Phase 4.
 ### Frontend
 
 ```bash
+# Terminal 1 — API
+cd ai-practical-assessment
+uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+
+# Terminal 2 — UI
 cd src/frontend
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 — Phase 2 UI uses mock data (list / create / detail / filter / CSV export).
+Open http://localhost:5173 — UI talks to the API through the Vite `/api` proxy.
 
-API wiring comes in Phase 4.
+API docs: http://127.0.0.1:8000/docs
 
 ## Build phases
 
 1. **Phase 0** — Scaffold + planning docs
 2. **Phase 1** — Database design, models, migration, seed
 3. **Phase 2** — Frontend UI with mock data
-4. **Phase 3** — Backend APIs + status state machine (current)
-5. **Phase 4** — Frontend ↔ backend integration
+4. **Phase 3** — Backend APIs + status state machine
+5. **Phase 4** — Frontend ↔ backend integration (current)
 6. **Phase 5** — Integration tests + closing artifacts
 
 ## Documentation for engineers

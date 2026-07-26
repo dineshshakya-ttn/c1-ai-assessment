@@ -1,28 +1,29 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { userName } from "../api";
 import { PRIORITIES, nextStatuses } from "../constants";
 import { formatDateTime } from "../format";
-import { userName } from "../mockData";
 import type { Comment, Priority, Status, Ticket, User } from "../types";
 
 type Props = {
   ticket: Ticket;
   comments: Comment[];
   users: User[];
-  actingUserId: number;
-  nextCommentId: number;
   onBack: () => void;
-  onUpdate: (ticket: Ticket) => void;
-  onStatusChange: (ticketId: number, status: Status) => void;
-  onAddComment: (comment: Comment) => void;
+  onUpdate: (fields: {
+    title: string;
+    description: string;
+    priority: Priority;
+    assignedTo: number;
+  }) => Promise<void>;
+  onStatusChange: (status: Status) => Promise<void>;
+  onAddComment: (message: string) => Promise<void>;
 };
 
 export default function TicketDetail({
   ticket,
   comments,
   users,
-  actingUserId,
-  nextCommentId,
   onBack,
   onUpdate,
   onStatusChange,
@@ -35,6 +36,7 @@ export default function TicketDetail({
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const allowed = nextStatuses(ticket.status);
   const statusOptions: Status[] = [ticket.status, ...allowed];
@@ -46,47 +48,60 @@ export default function TicketDetail({
     setAssignedTo(ticket.assignedTo);
   }, [ticket]);
 
-  function handleSave(e: FormEvent) {
+  async function handleSave(e: FormEvent) {
     e.preventDefault();
     if (!title.trim() || !description.trim()) {
       setError("Title and description are required.");
       return;
     }
-    setError("");
-    setInfo("Saved (mock — not persisted to API yet).");
-    onUpdate({
-      ...ticket,
-      title: title.trim(),
-      description: description.trim(),
-      priority,
-      assignedTo,
-      updatedAt: new Date().toISOString(),
-    });
+    try {
+      setBusy(true);
+      setError("");
+      await onUpdate({
+        title: title.trim(),
+        description: description.trim(),
+        priority,
+        assignedTo,
+      });
+      setInfo("Saved.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Save failed");
+    } finally {
+      setBusy(false);
+    }
   }
 
-  function handleStatusChange(next: string) {
+  async function handleStatusChange(next: string) {
     if (next === ticket.status) return;
-    setError("");
-    onStatusChange(ticket.id, next as Status);
-    setInfo(`Status updated to ${next} (mock).`);
+    try {
+      setBusy(true);
+      setError("");
+      await onStatusChange(next as Status);
+      setInfo(`Status updated to ${next}.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Status change failed");
+    } finally {
+      setBusy(false);
+    }
   }
 
-  function handleComment(e: FormEvent) {
+  async function handleComment(e: FormEvent) {
     e.preventDefault();
     if (!message.trim()) {
       setError("Comment cannot be empty.");
       return;
     }
-    setError("");
-    onAddComment({
-      id: nextCommentId,
-      ticketId: ticket.id,
-      message: message.trim(),
-      createdBy: actingUserId,
-      createdAt: new Date().toISOString(),
-    });
-    setMessage("");
-    setInfo("Comment added (mock).");
+    try {
+      setBusy(true);
+      setError("");
+      await onAddComment(message.trim());
+      setMessage("");
+      setInfo("Comment added.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Comment failed");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -143,7 +158,8 @@ export default function TicketDetail({
             Status
             <select
               value={ticket.status}
-              onChange={(e) => handleStatusChange(e.target.value)}
+              onChange={(e) => void handleStatusChange(e.target.value)}
+              disabled={busy || allowed.length === 0}
             >
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
@@ -155,7 +171,9 @@ export default function TicketDetail({
           {allowed.length === 0 && (
             <p className="muted">This status is final — no further changes.</p>
           )}
-          <button type="submit">Save fields</button>
+          <button type="submit" disabled={busy}>
+            {busy ? "Saving…" : "Save fields"}
+          </button>
         </form>
 
         <aside className="detail-side">
@@ -203,7 +221,9 @@ export default function TicketDetail({
               onChange={(e) => setMessage(e.target.value)}
             />
           </label>
-          <button type="submit">Add comment</button>
+          <button type="submit" disabled={busy}>
+            Add comment
+          </button>
         </form>
       </div>
 
