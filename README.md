@@ -31,11 +31,13 @@ uv sync
 cp .env.example .env
 uv run alembic upgrade head
 uv run python database/seed-data/seed.py
+uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-See [database/setup-notes.md](database/setup-notes.md).
+API docs: http://127.0.0.1:8000/docs  
+See [api-contract.md](api-contract.md) and [database/setup-notes.md](database/setup-notes.md).
 
-API routes are added in Phase 3.
+Frontend wiring to this API is Phase 4.
 
 ### Frontend
 
@@ -53,8 +55,8 @@ API wiring comes in Phase 4.
 
 1. **Phase 0** — Scaffold + planning docs
 2. **Phase 1** — Database design, models, migration, seed
-3. **Phase 2** — Frontend UI with mock data (current)
-4. **Phase 3** — Backend APIs + status state machine
+3. **Phase 2** — Frontend UI with mock data
+4. **Phase 3** — Backend APIs + status state machine (current)
 5. **Phase 4** — Frontend ↔ backend integration
 6. **Phase 5** — Integration tests + closing artifacts
 

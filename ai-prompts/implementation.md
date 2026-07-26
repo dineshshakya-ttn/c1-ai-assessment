@@ -72,3 +72,25 @@ Applied TTN Support branding, light teal theme, badges by meaning, list Last upd
 
 - Showing "(current)" in status option labels
 - Inline status-flow banner on the list
+
+## Session: Phase 3 — FastAPI Core API (2026-07-26)
+
+### Prompt (summary)
+
+Implement Phase 3 backend: tickets CRUD fields, status transitions, comments, list filters, CSV export, users list. Keep readable and minimal. No auth.
+
+### AI response (summary)
+
+Added `main.py`, `schemas.py`, `deps.py`. Enforced state machine on status endpoint (400 on illegal). Smoke-tested health, users, list/filter, create, bad/good transition, detail+comments, CSV.
+
+### Accepted
+
+- Flat `main.py` (no router package split yet)
+- Manual `updated_at` on writes
+- CORS for local frontend
+
+### Rejected
+
+- Auth / JWT
+- Async SQLAlchemy
+- Separate service layer
