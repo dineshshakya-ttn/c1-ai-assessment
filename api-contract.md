@@ -1,71 +1,214 @@
 # API Contract
 
-Base URL (local): `http://127.0.0.1:8000`  
-Vite may proxy `/api` in Phase 4; Phase 3 routes are unprefixed.
+Base URL (local): `http://127.0.0.1:8000`
 
-Error shape: `{ "detail": "message" }` (FastAPI default). Validation errors use the standard 422 body.
+**Live Swagger UI:** http://127.0.0.1:8000/docs — try every endpoint there.  
+**OpenAPI JSON:** http://127.0.0.1:8000/openapi.json  
 
-## Endpoint: Health
+This file is the written onboard companion: method, path, and **sample** request/response bodies.
 
-- Method: `GET`
-- Path: `/health`
-- Response: `{ "status": "ok" }`
+Error shape (many cases): `{ "detail": "message" }`  
+Validation failures: HTTP **422** (FastAPI / Pydantic body).
 
-## Endpoint: List users
+---
 
-- Method: `GET`
-- Path: `/users`
-- Purpose: Seeded users for UI selects
-- Response: `UserOut[]`
+## GET `/health`
 
-## Endpoint: List tickets
+**Response `200`**
 
-- Method: `GET`
-- Path: `/tickets`
-- Query: `status`, `priority`, `assigned_to`, `q` (title search)
-- Response: `TicketOut[]`
+```json
+{ "status": "ok" }
+```
 
-## Endpoint: Create ticket
+---
 
-- Method: `POST`
-- Path: `/tickets`
-- Request: `{ title, description, priority, assigned_to, created_by }`
-- Notes: status always starts as `Open`
-- Errors: 404 unknown user; 422 validation
+## GET `/users`
 
-## Endpoint: Get ticket
+**Response `200`**
 
-- Method: `GET`
-- Path: `/tickets/{id}`
-- Response: ticket + `comments[]`
-- Errors: 404
+```json
+[
+  {
+    "id": 1,
+    "name": "Alice Sharma",
+    "email": "alice@example.com",
+    "role": "agent"
+  },
+  {
+    "id": 2,
+    "name": "Bob Khan",
+    "email": "bob@example.com",
+    "role": "agent"
+  }
+]
+```
 
-## Endpoint: Update ticket fields
+---
 
-- Method: `PATCH`
-- Path: `/tickets/{id}`
-- Request (any subset): `{ title, description, priority, assigned_to }`
-- Notes: does **not** change status
-- Errors: 404, 422
+## GET `/tickets`
 
-## Endpoint: Change status
+Query (all optional): `status`, `priority`, `assigned_to`, `q` (title search).
 
-- Method: `POST`
-- Path: `/tickets/{id}/status`
-- Request: `{ status }`
-- Rules: only allowed transitions (see `src/backend/constants.py`)
-- Errors: 400 illegal transition; 404
+Example: `GET /tickets?status=Open&q=password`
 
-## Endpoint: Add comment
+**Response `200`**
 
-- Method: `POST`
-- Path: `/tickets/{id}/comments`
-- Request: `{ message, created_by }`
-- Errors: 404, 422
+```json
+[
+  {
+    "id": 1,
+    "title": "Cannot reset password",
+    "description": "User gets an error when clicking reset link.",
+    "priority": "High",
+    "status": "Open",
+    "assigned_to": 1,
+    "created_by": 2,
+    "created_at": "2026-07-26T09:39:13",
+    "updated_at": "2026-07-26T09:39:13"
+  }
+]
+```
 
-## Endpoint: Export CSV
+---
 
-- Method: `GET`
-- Path: `/tickets/export/csv`
-- Query: `created_by` (required)
-- Response: `text/csv` with ticket details + `comment_count`
+## POST `/tickets`
+
+Creates a ticket; status is always **Open**.
+
+**Request**
+
+```json
+{
+  "title": "Printer not working",
+  "description": "3rd floor printer shows offline.",
+  "priority": "Medium",
+  "assigned_to": 1,
+  "created_by": 2
+}
+```
+
+**Response `201`**
+
+```json
+{
+  "id": 5,
+  "title": "Printer not working",
+  "description": "3rd floor printer shows offline.",
+  "priority": "Medium",
+  "status": "Open",
+  "assigned_to": 1,
+  "created_by": 2,
+  "created_at": "2026-07-26T11:00:00",
+  "updated_at": "2026-07-26T11:00:00"
+}
+```
+
+**Errors:** `404` unknown user; `422` empty title / bad priority.
+
+---
+
+## GET `/tickets/{id}`
+
+**Response `200`**
+
+```json
+{
+  "id": 1,
+  "title": "Cannot reset password",
+  "description": "User gets an error when clicking reset link.",
+  "priority": "High",
+  "status": "Open",
+  "assigned_to": 1,
+  "created_by": 2,
+  "created_at": "2026-07-26T09:39:13",
+  "updated_at": "2026-07-26T09:39:13",
+  "comments": [
+    {
+      "id": 1,
+      "ticket_id": 1,
+      "message": "Asked user for a screenshot of the error.",
+      "created_by": 1,
+      "created_at": "2026-07-26T09:39:13"
+    }
+  ]
+}
+```
+
+**Errors:** `404` ticket not found.
+
+---
+
+## PATCH `/tickets/{id}`
+
+Updates fields only (not status). Send any subset.
+
+**Request**
+
+```json
+{
+  "title": "Cannot reset password (urgent)",
+  "priority": "High",
+  "assigned_to": 3
+}
+```
+
+**Response `200`** — full `TicketOut` (same shape as list item).
+
+---
+
+## POST `/tickets/{id}/status`
+
+Apply one allowed transition. Rules: see `src/backend/constants.py`.
+
+**Request**
+
+```json
+{ "status": "In Progress" }
+```
+
+**Response `200`** — updated ticket.
+
+**Error `400` (illegal transition)**
+
+```json
+{ "detail": "Invalid status transition: Open → Closed" }
+```
+
+---
+
+## POST `/tickets/{id}/comments`
+
+**Request**
+
+```json
+{
+  "message": "Reset link regenerated and sent.",
+  "created_by": 1
+}
+```
+
+**Response `201`**
+
+```json
+{
+  "id": 4,
+  "ticket_id": 1,
+  "message": "Reset link regenerated and sent.",
+  "created_by": 1,
+  "created_at": "2026-07-26T11:05:00"
+}
+```
+
+---
+
+## GET `/tickets/export/csv?created_by={user_id}`
+
+**Response `200`** — `text/csv` attachment.
+
+Example header row:
+
+```text
+id,title,description,priority,status,assigned_to,created_by,created_at,updated_at,comment_count
+```
+
+**Errors:** `404` if `created_by` user does not exist.

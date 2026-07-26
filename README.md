@@ -60,6 +60,11 @@ API wiring comes in Phase 4.
 5. **Phase 4** — Frontend ↔ backend integration
 6. **Phase 5** — Integration tests + closing artifacts
 
-## Principles
+## Documentation for engineers
 
-Start simple and readable. Multiple small commits. Capture AI prompts and responses as we go. No Stretch features in v1 (no auth, Docker, Swagger, user CRUD).
+| Doc | Purpose |
+|-----|---------|
+| http://127.0.0.1:8000/docs | Live Swagger UI (try requests) |
+| [api-contract.md](api-contract.md) | Written samples for every endpoint |
+| [src/backend/README.md](src/backend/README.md) | Backend onboarding |
+| [src/frontend/README.md](src/frontend/README.md) | Frontend onboarding |

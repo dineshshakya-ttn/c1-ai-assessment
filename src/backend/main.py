@@ -26,7 +26,16 @@ from backend.schemas import (
     UserOut,
 )
 
-app = FastAPI(title="TTN Support API", version="0.1.0")
+app = FastAPI(
+    title="TTN Support API",
+    version="0.1.0",
+    description=(
+        "Internal support ticket API (Core). "
+        "No auth — pass user ids in the body/query. "
+        "See api-contract.md in the repo for sample JSON; "
+        "use this /docs page to try endpoints."
+    ),
+)
 
 app.add_middleware(
     CORSMiddleware,
