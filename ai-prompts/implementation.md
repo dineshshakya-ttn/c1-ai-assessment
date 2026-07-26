@@ -22,3 +22,32 @@ Created the files, ran `alembic revision --autogenerate` and `upgrade head`, ran
 ### Rejected
 
 - Calling `create_all` as the only schema path (kept Alembic as source of truth; `create_all` only as seed safety net)
+
+## Session: Phase 2 — React UI with mock data (2026-07-26)
+
+### Prompt (summary)
+
+Build Phase 2 frontend: list / create / detail screens, filters, status transitions (valid next only), comments, CSV export, acting-user select. Use mock data matching seed. Keep it simple and readable — no future-proofing. We will run the UI locally after this phase.
+
+### AI response (summary)
+
+- Mock users/tickets/comments in `mockData.ts`
+- View state in `App.tsx` (`list | create | detail`) — no router library
+- Pages: `TicketList`, `TicketCreate`, `TicketDetail`
+- Client-side filter + CSV download for tickets created by acting user
+- Status buttons only show allowed next statuses
+
+### Accepted
+
+- In-memory mock state for Phase 2
+- Plain CSS, no UI framework
+- Mirror status rules in frontend `constants.ts` (API will own the truth in Phase 3/4)
+
+### Changed
+
+- None material
+
+### Rejected
+
+- React Router / React Query / form libraries
+- Component test setup in this phase

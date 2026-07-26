@@ -23,4 +23,8 @@ No login. A dropdown of seeded users sets `created_by` / export identity.
 
 ## Phase notes
 
-Phase 2: screens with mock data. Phase 4: same screens against the API.
+Phase 2: screens work with **in-memory mock data** (same sample users/tickets as seed).
+No router library — simple `list | create | detail` view state in `App.tsx`.
+
+Phase 4: replace mock state with API calls; keep the same screens.
+

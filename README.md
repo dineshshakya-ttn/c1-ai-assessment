@@ -45,13 +45,15 @@ npm install
 npm run dev
 ```
 
-Placeholder UI until Phase 2.
+Open http://localhost:5173 — Phase 2 UI uses mock data (list / create / detail / filter / CSV export).
+
+API wiring comes in Phase 4.
 
 ## Build phases
 
 1. **Phase 0** — Scaffold + planning docs
-2. **Phase 1** — Database design, models, migration, seed (current)
-3. **Phase 2** — Frontend UI (simple, mock data OK)
+2. **Phase 1** — Database design, models, migration, seed
+3. **Phase 2** — Frontend UI with mock data (current)
 4. **Phase 3** — Backend APIs + status state machine
 5. **Phase 4** — Frontend ↔ backend integration
 6. **Phase 5** — Integration tests + closing artifacts
