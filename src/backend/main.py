@@ -150,7 +150,7 @@ def list_tickets(
         stmt = stmt.where(Ticket.assigned_to == assigned_to)
     if q:
         stmt = stmt.where(Ticket.title.ilike(f"%{q.strip()}%"))
-    stmt = stmt.order_by(Ticket.id)
+    stmt = stmt.order_by(Ticket.updated_at.desc(), Ticket.id.desc())
     return list(db.scalars(stmt).all())
 
 

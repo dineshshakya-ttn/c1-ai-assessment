@@ -118,7 +118,7 @@ export default function TicketList({
         <table>
           <thead>
             <tr>
-              <th>ID</th>
+              <th>#</th>
               <th>Title</th>
               <th>Priority</th>
               <th>Status</th>
@@ -127,9 +127,9 @@ export default function TicketList({
             </tr>
           </thead>
           <tbody>
-            {filtered.map((t) => (
+            {filtered.map((t, index) => (
               <tr key={t.id}>
-                <td>{t.id}</td>
+                <td>{index + 1}</td>
                 <td>
                   <button
                     type="button"
