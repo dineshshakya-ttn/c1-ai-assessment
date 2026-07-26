@@ -24,7 +24,7 @@ Simple three-layer layout. No auth layer in Core.
 
 ## Database Design
 
-See [data-model.md](data-model.md). Alembic migrations under `database/migrations`.
+SQLite + SQLAlchemy 2.0 models (`users`, `tickets`, `comments`). Alembic migration creates the schema. Status rules live in `src/backend/constants.py`. Details: [data-model.md](data-model.md), [database/setup-notes.md](database/setup-notes.md).
 
 ## Validation Strategy
 

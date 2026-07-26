@@ -21,19 +21,21 @@ AI practical assessment — **Core only**. Built with Cursor, FastAPI, React, SQ
 
 See repository root for assessment artifacts (`requirements-analysis.md`, `tool-workflow.md`, etc.). Application code lives under `src/backend` and `src/frontend`. Database scripts under `database/`.
 
-## Setup (Phase 0 scaffold)
+## Setup (so far)
 
-Full run instructions will land after Phase 4. For now:
-
-### Backend
+### Backend / database
 
 ```bash
 cd ai-practical-assessment
 uv sync
 cp .env.example .env
+uv run alembic upgrade head
+uv run python database/seed-data/seed.py
 ```
 
-API and migrations are added in later phases.
+See [database/setup-notes.md](database/setup-notes.md).
+
+API routes are added in Phase 3.
 
 ### Frontend
 
@@ -43,13 +45,15 @@ npm install
 npm run dev
 ```
 
-Placeholder UI only until Phase 2.
+Open http://localhost:5173 — Phase 2 UI uses mock data (list / create / detail / filter / CSV export).
+
+API wiring comes in Phase 4.
 
 ## Build phases
 
-1. **Phase 0** — Scaffold + planning docs (current)
+1. **Phase 0** — Scaffold + planning docs
 2. **Phase 1** — Database design, models, migration, seed
-3. **Phase 2** — Frontend UI (simple, mock data OK)
+3. **Phase 2** — Frontend UI with mock data (current)
 4. **Phase 3** — Backend APIs + status state machine
 5. **Phase 4** — Frontend ↔ backend integration
 6. **Phase 5** — Integration tests + closing artifacts

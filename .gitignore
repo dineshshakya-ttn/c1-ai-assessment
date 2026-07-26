@@ -18,6 +18,7 @@ build/
 node_modules/
 src/frontend/dist/
 src/frontend/.vite/
+src/frontend/*.tsbuildinfo
 
 # OS / IDE
 .DS_Store

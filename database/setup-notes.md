@@ -2,31 +2,56 @@
 
 ## Choice
 
-SQLite file database for local Core assessment (simple, no server).
+SQLite file database for local Core assessment (simple, no server process).
+
+ORM: **SQLAlchemy 2.0.51**  
+Migrations: **Alembic 1.15.2**
 
 ## Environment
 
-Copy `.env.example` to `.env`:
+```bash
+cp .env.example .env
+```
+
+`.env.example`:
 
 ```
 DATABASE_URL=sqlite:///./database/tickets.db
 ```
 
-## Migrations
+Relative SQLite paths are resolved from the project root in `src/backend/db.py`.
 
-Alembic migrations will live under `database/migrations` (Phase 1).
+## Migrate
 
-Typical commands (after Phase 1):
+From project root:
 
 ```bash
+uv sync
+uv run alembic upgrade head
+```
+
+Migration scripts live under `database/migrations/versions/`.
+
+## Seed
+
+```bash
+uv run python database/seed-data/seed.py
+```
+
+Idempotent: if users already exist, seeding is skipped.
+
+Sample data:
+
+- Users: Alice (agent), Bob (agent), Cara (admin)
+- Tickets in Open, In Progress, Resolved, Cancelled
+- A few comments linked to tickets
+
+## Reset local DB (optional)
+
+```bash
+rm -f database/tickets.db
 uv run alembic upgrade head
 uv run python database/seed-data/seed.py
 ```
 
-## Seed data
-
-Sample users, tickets, and comments covering multiple statuses — added in Phase 1.
-
-## Local run
-
-Documented in the root README once Phase 4 is complete.
+Do not commit `*.db` files (gitignored).
